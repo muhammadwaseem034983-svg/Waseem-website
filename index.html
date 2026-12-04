@@ -1,0 +1,433 @@
+html = r'''
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Waseem's personal digital skills and online business portfolio.">
+    <title>Waseem | Digital Portfolio</title>
+    <style>
+        :root {
+            --bg: #071526;
+            --panel: #10243b;
+            --panel-light: #152d49;
+            --text: #f4f8ff;
+            --muted: #b7c5d8;
+            --blue: #56c7ff;
+            --cyan: #72f0e4;
+            --line: rgba(255, 255, 255, .12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(7, 21, 38, .92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: .3px;
+        }
+
+        .brand span,
+        .accent {
+            color: var(--blue);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+        }
+
+        .menu-btn {
+            display: none;
+            border: 1px solid var(--line);
+            color: var(--text);
+            background: var(--panel);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 1.35rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 55px;
+            padding: 75px 0;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--cyan);
+            background: rgba(114, 240, 228, .1);
+            border: 1px solid rgba(114, 240, 228, .22);
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: .88rem;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            line-height: 1.08;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 1.08rem;
+            max-width: 590px;
+            margin-bottom: 28px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 21px;
+            border-radius: 10px;
+            font-weight: 700;
+            background: linear-gradient(120deg, var(--blue), var(--cyan));
+            color: #061526;
+            transition: transform .2s ease, opacity .2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            opacity: .92;
+        }
+
+        .btn.secondary {
+            color: var(--text);
+            background: transparent;
+            border: 1px solid var(--line);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+            border-radius: 25px;
+            border: 1px solid var(--line);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, .35);
+        }
+
+        .floating-note {
+            position: absolute;
+            left: -25px;
+            bottom: 25px;
+            background: var(--panel-light);
+            border: 1px solid var(--line);
+            padding: 16px 20px;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .25);
+        }
+
+        section {
+            padding: 85px 0;
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 42px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 10px;
+        }
+
+        .section-head p,
+        .muted {
+            color: var(--muted);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 38px;
+            align-items: center;
+        }
+
+        .about-grid img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .about-copy h3 {
+            font-size: 1.8rem;
+            margin-bottom: 14px;
+        }
+
+        .about-copy p {
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            overflow: hidden;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            transition: transform .2s ease, border-color .2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(86, 199, 255, .6);
+        }
+
+        .card img {
+            display: block;
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 22px;
+        }
+
+        .card h3 {
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: .96rem;
+        }
+
+        .contact-box {
+            text-align: center;
+            padding: 48px 25px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #12385a, #10243b);
+            border: 1px solid var(--line);
+        }
+
+        .contact-box h2 {
+            font-size: clamp(2rem, 4vw, 2.7rem);
+            margin-bottom: 12px;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin: 0 auto 23px;
+            max-width: 600px;
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 24px 0;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        @media (max-width: 800px) {
+
+            .hero,
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 55px;
+            }
+
+            .hero-visual {
+                max-width: 620px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .floating-note {
+                left: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                right: 0;
+                padding: 20px 5%;
+                background: #0b1d31;
+                border-bottom: 1px solid var(--line);
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 17px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual img {
+                height: 300px;
+            }
+
+            .floating-note {
+                position: static;
+                display: inline-block;
+                margin: 12px 0 0 10px;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav">
+            <a class="brand" href="#home">Waseem<span>.</span></a>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation"
+                aria-expanded="false">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">My Interests</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section class="container hero" id="home">
+            <div>
+                <span class="eyebrow">PERSONAL PORTFOLIO</span>
+                <h1>Hello, I'm <span class="accent">Waseem</span></h1>
+                <p>
+                    Welcome to my personal space. I am building my skills in digital marketing,
+                    content creation and online business. I enjoy learning, creating useful ideas
+                    and helping businesses grow online.
+                </p>
+                <div class="actions">
+                    <a class="btn" href="https://www.facebook.com/profile.php?id=61594134449432" target="_blank"
+                        rel="noopener noreferrer">Visit My Facebook Page</a>
+                    <a class="btn secondary" href="#about">Explore My Website</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85"
+                    alt="Digital workspace with business analytics on a screen">
+                <div class="floating-note"><strong class="accent">Learn • Create • Grow</strong><br><span
+                        class="muted">My digital journey</span></div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container about-grid">
+                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85"
+                    alt="Creative team collaborating around a table">
+                <div class="about-copy">
+                    <span class="eyebrow">ABOUT ME</span>
+                    <h3>A little about <span class="accent">Waseem</span></h3>
+                    <p>
+                        My name is Waseem. I am interested in the digital world and continuously
+                        learning practical skills for online work and business.
+                    </p>
+                    <p>
+                        This website is my personal portfolio. It shares my interests, learning
+                        journey and the ways to connect with me.
+                    </p>
+                    <a class="btn" href="https://www.facebook.com/profile.php?id=61594134449432" target="_blank"
+                        rel="noopener noreferrer">Connect on Facebook</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">WHAT I LIKE</span>
+                    <h2>My Digital <span class="accent">Interests</span></h2>
+                    <p>Some areas
